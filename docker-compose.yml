@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  dns:
+    image: ubuntu/bind9
+    container_name: dns_server
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./bind:/etc/bind:rw
+    restart: unless-stopped
+
+  web:
+    image: nginx:alpine
+    container_name: web_server
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  ftp:
+    image: fauria/vsftpd
+    container_name: ftp_server
+    environment:
+      - FTP_USER=student
+      - FTP_PASS=passw0rd!
+      - PASV_ADDRESS=192.168.56.1
+      - PASV_MIN_PORT=21100
+      - PASV_MAX_PORT=21110
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    volumes:
+      - ./ftp:/home/vsftpd
+    restart: unless-stopped
+
+  smb:
+    image: dperson/samba
+    container_name: smb_server
+    command: >
+      -u "benutzer1;passwort1"
+      -u "benutzer2;passwort2"
+      -s "pub;/share/pub;yes;no;yes;all"
+      -s "benutzer1;/share/benutzer1;yes;no;yes;benutzer1"
+      -s "benutzer2;/share/benutzer2;yes;no;yes;benutzer2"
+    ports:
+      - "1445:445"
+    volumes:
+      - ./smb:/share
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+$TTL 604800
+@   IN  SOA ns1.netzlab.local. admin.netzlab.local. (
+        1 604800 86400 2419200 604800 )
+@       IN  NS      ns1.netzlab.local.
+
+1   IN  PTR dns.netzlab.local.
+20  IN  PTR web.netzlab.local.
+30  IN  PTR ftp.netzlab.local.
+40  IN  PTR smb.netzlab.local.
